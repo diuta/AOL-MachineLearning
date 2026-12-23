@@ -421,50 +421,6 @@ button:active {
   75% { transform: translateX(-5px); }
 }
 
-.logs-container {
-  /* Styles for the logs container can be added here if needed,
-     though some are inline in App.js for dynamic dark mode */
-}
-
-.logs-modal {
-  /* Specific styles for the modal content part of the logs */
-  text-align: left; /* Align text to the left */
-}
-
-.logs-pre {
-  white-space: pre-wrap;    /* Preserves whitespace and wraps text */
-  word-wrap: break-word;    /* Breaks long words to prevent overflow */
-  overflow-wrap: break-word; /* Standard property for word wrapping */
-  text-align: left;         /* Ensure text within pre is left-aligned */
-  max-height: 200px;        /* Or any desired max height for the log content before scrolling */
-  overflow-y: auto;         /* Add scroll if content exceeds max-height */
-  background-color: rgba(0,0,0,0.05); /* Slight background for the pre block */
-  padding: 10px;
-  border-radius: 4px;
-}
-
-/* Styles for Stats Modal */
-.stats-container {
-  /* Styles for the stats container can be added here if needed */
-}
-
-.stats-modal {
-  text-align: left;
-}
-
-.stats-pre {
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  text-align: left;
-  max-height: 200px; /* Adjust as needed */
-  overflow-y: auto;
-  background-color: rgba(0,0,0,0.05);
-  padding: 10px;
-  border-radius: 4px;
-  font-family: 'Courier New', Courier, monospace; /* Monospace font for stats */
-}
-
 /* Refined floatNote animation */
 @keyframes floatNote {
   0% {

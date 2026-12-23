@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import * as ort from 'onnxruntime-web';
 import './App.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMusic, faQuestionCircle, faFileAlt, faChartBar } from '@fortawesome/free-solid-svg-icons';
+import { faMusic, faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
 
 const MAX_POPULAR_RECOMMENDATIONS = 5;
 const MAX_RANDOM_RECOMMENDATIONS = 5;
@@ -98,8 +98,6 @@ function App() {
   const [error, setError] = useState('');
   const [infoMessage, setInfoMessage] = useState('Initializing...');
   const [showHelp, setShowHelp] = useState(false);
-  const [showLogs, setShowLogs] = useState(false);
-  const [showStats, setShowStats] = useState(false);
   const [animatedNotes, setAnimatedNotes] = useState([]); // State for animated notes
   const [currentMoodKey, setCurrentMoodKey] = useState('default'); // State for current mood theme key
 
@@ -278,20 +276,6 @@ function App() {
 
   const toggleHelp = () => {
     setShowHelp(!showHelp);
-    setShowLogs(false);
-    setShowStats(false);
-  };
-
-  const toggleLogs = () => {
-    setShowLogs(!showLogs);
-    setShowHelp(false);
-    setShowStats(false);
-  };
-
-  const toggleStats = () => {
-    setShowStats(!showStats);
-    setShowHelp(false);
-    setShowLogs(false);
   };
 
   const activeTheme = MOOD_THEMES[currentMoodKey.toLowerCase()] || MOOD_THEMES.default;
@@ -349,12 +333,6 @@ function App() {
             <div className="control-buttons">
               <button onClick={toggleHelp} className="control-button help-button" title="Help">
                 <FontAwesomeIcon icon={faQuestionCircle} />
-              </button>
-              <button onClick={toggleLogs} className="control-button logs-button" title="Show Logs">
-                <FontAwesomeIcon icon={faFileAlt} />
-              </button>
-              <button onClick={toggleStats} className="control-button stats-button" title="Show Inference Stats">
-                <FontAwesomeIcon icon={faChartBar} />
               </button>
             </div>
         </div>
@@ -416,42 +394,6 @@ function App() {
               <li><strong>Spotify Links:</strong> Click on a song to open it in Spotify.</li>
             </ul>
             <button onClick={toggleHelp}>Close</button>
-          </div>
-        </div>
-      )}
-
-      {showLogs && (
-        <div className="logs-container modal-overlay">
-          <div className="modal-content logs-modal">
-            <h3><FontAwesomeIcon icon={faFileAlt} /> Inference Logs</h3>
-            <pre className="logs-pre">
-              Log entry 1: Model initialized successfully.
-              Log entry 2: Input text received: "Happy and energetic"
-              Log entry 3: Preprocessing input...
-              Log entry 4: Running inference with ONNX model...
-              Log entry 5: Inference completed in 0.05s.
-              Log entry 6: Predicted mood: Joyful
-              Log entry 7: Fetching song recommendations for Joyful...
-              Log entry 8: Displaying recommendations.
-            </pre>
-            <button onClick={toggleLogs}>Close Logs</button>
-          </div>
-        </div>
-      )}
-
-      {showStats && (
-        <div className="stats-container modal-overlay">
-          <div className="modal-content stats-modal">
-            <h3><FontAwesomeIcon icon={faChartBar} /> Inference Statistics</h3>
-            <pre className="stats-pre">
-              Probability for Mood A: 0.75
-              Probability for Mood B: 0.15
-              Probability for Mood C: 0.05
-              Other Probabilities: ...
-              Confidence Score: 0.88
-              Key Features Used: [FeatureX, FeatureY]
-            </pre>
-            <button onClick={toggleStats}>Close Stats</button>
           </div>
         </div>
       )}
