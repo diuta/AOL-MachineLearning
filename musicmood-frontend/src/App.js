@@ -109,7 +109,6 @@ function App() {
       setIsLoadingSongData(true);
       setInfoMessage('Loading AI model...');
       try {
-        ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/';
         const modelPath = `${process.env.PUBLIC_URL}/pipeline.onnx`;
         const newSession = await ort.InferenceSession.create(modelPath);
         setSession(newSession);

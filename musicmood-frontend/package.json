@@ -2,7 +2,7 @@
   "name": "musicmood-frontend",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://vennethn.github.io/MoodMelodyAI/",
+  "homepage": "https://diuta.github.io/AOL-MachineLearning",
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^6.7.2",
     "@fortawesome/free-solid-svg-icons": "^6.7.2",
